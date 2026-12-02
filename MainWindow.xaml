@@ -1,0 +1,233 @@
+﻿<Window x:Class="CarConfigurator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Автосалон — Конфигуратор"
+        Height="650"
+        Width="850"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F4F6">
+
+    <Window.Resources>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Foreground" Value="#222222"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="25">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="13*"/>
+            <ColumnDefinition Width="787*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.ColumnSpan="2">
+            <TextBlock Text="КОНФИГУРАТОР АВТОМОБИЛЯ"
+                       FontSize="25"
+                       FontWeight="Bold"/>
+
+            <ProgressBar x:Name="Progress"
+                         Minimum="1"
+                         Maximum="5"
+                         Value="1"
+                         Height="12"
+                         Margin="5,15"/>
+        </StackPanel>
+
+        <Grid Grid.ColumnSpan="2" Margin="0,85,0,0" Grid.RowSpan="2">
+
+            <!-- ШАГ 1 -->
+
+            <StackPanel x:Name="Page1">
+                <TextBlock Text="Выберите модель автомобиля"
+                           FontSize="23"
+                           FontWeight="Bold"/>
+
+                <ComboBox x:Name="CarBox"
+                          SelectedIndex="0"
+                          Margin="5"
+                          Padding="10">
+                    <ComboBoxItem Content="Lada Granta"/>
+                    <ComboBoxItem Content="Lada Vesta"/>
+                    <ComboBoxItem Content="Lada Niva"/>
+                </ComboBox>
+
+                <TextBlock Text="Тип двигателя"/>
+
+                <ComboBox x:Name="EngineBox"
+                          SelectedIndex="0"
+                          Margin="5"
+                          Padding="10">
+                    <ComboBoxItem Content="Бензиновый"/>
+                    <ComboBoxItem Content="Турбо"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- ШАГ 2 -->
+
+            <StackPanel x:Name="Page2"
+                        Visibility="Collapsed">
+
+                <TextBlock Text="Цвет автомобиля"
+                           FontSize="23"
+                           FontWeight="Bold"/>
+
+                <ComboBox x:Name="ColorBox"
+                          SelectedIndex="0"
+                          Padding="10"
+                          Margin="5">
+                    <ComboBoxItem Content="Белый"/>
+                    <ComboBoxItem Content="Металлик"/>
+                    <ComboBoxItem Content="Красный"/>
+                </ComboBox>
+
+                <TextBlock Text="Дополнительные опции"
+                           FontWeight="Bold"/>
+
+                <CheckBox x:Name="AirBox"
+                          Content="Кондиционер (+50 000 ₽)"
+                          Margin="10"/>
+
+                <CheckBox x:Name="SeatBox"
+                          Content="Подогрев сидений (+20 000 ₽)"
+                          Margin="10"/>
+
+                <CheckBox x:Name="CameraBox"
+                          Content="Камера заднего вида (+15 000 ₽)"
+                          Margin="10"/>
+
+                <CheckBox x:Name="WheelsBox"
+                          Content="Легкосплавные диски (+40 000 ₽)"
+                          Margin="10"/>
+
+            </StackPanel>
+
+            <!-- ШАГ 3 -->
+
+            <StackPanel x:Name="Page3"
+                        Visibility="Collapsed">
+
+                <TextBlock Text="Стоимость автомобиля"
+                           FontSize="23"
+                           FontWeight="Bold"/>
+
+                <TextBlock x:Name="PriceResult"
+                           FontSize="19"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- ШАГ 4 -->
+
+            <StackPanel x:Name="Page4"
+                        Visibility="Collapsed">
+
+                <TextBlock Text="Настройка кредита"
+                           FontSize="23"
+                           FontWeight="Bold"/>
+
+                <TextBlock Text="Первоначальный взнос (%)"/>
+
+                <Slider x:Name="PaymentSlider"
+                        Minimum="10"
+                        Maximum="90"
+                        Value="20"
+                        TickFrequency="5"
+                        IsSnapToTickEnabled="True"
+                        ValueChanged="Credit_Changed"/>
+
+                <TextBlock x:Name="PercentText"/>
+
+                <TextBlock Text="Срок кредита (месяцев)"/>
+
+                <Slider x:Name="MonthsSlider"
+                        Minimum="12"
+                        Maximum="96"
+                        Value="60"
+                        TickFrequency="12"
+                        IsSnapToTickEnabled="True"
+                        ValueChanged="Credit_Changed"/>
+
+                <TextBlock x:Name="MonthsText"/>
+
+                <TextBlock x:Name="CreditResult"
+                           FontSize="18"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+            <!-- ШАГ 5 -->
+
+            <StackPanel x:Name="Page5"
+                        Visibility="Collapsed">
+
+                <TextBlock Text="Оформление заявки"
+                           FontSize="23"
+                           FontWeight="Bold"/>
+
+                <TextBlock Text="Имя"/>
+                <TextBox x:Name="NameBox"
+                         TextChanged="Client_Changed"/>
+
+                <TextBlock Text="Телефон"/>
+                <TextBox x:Name="PhoneBox"
+                         TextChanged="Client_Changed"/>
+
+                <TextBlock Text="Email"/>
+                <TextBox x:Name="EmailBox"
+                         TextChanged="Client_Changed"/>
+
+                <TextBlock x:Name="FinalResult"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+        </Grid>
+
+        <DockPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,450,0,0" Grid.RowSpan="2">
+
+            <Button Content="Назад"
+                    Click="Back_Click"
+                    DockPanel.Dock="Left"/>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+
+                <Button x:Name="NextButton"
+                        Content="Далее"
+                        Click="Next_Click"/>
+
+                <Button x:Name="SendButton"
+                        Content="Отправить заявку"
+                        Click="Send_Click"
+                        IsEnabled="False"
+                        Visibility="Collapsed"/>
+
+            </StackPanel>
+
+        </DockPanel>
+
+    </Grid>
+</Window>
